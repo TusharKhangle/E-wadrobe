@@ -1,4 +1,4 @@
-const CACHE_NAME = "e-wardrobe-pwa-v1";
+const CACHE_NAME = "e-wardrobe-pwa-v3";
 const ASSETS = [
   "./",
   "./index.html",

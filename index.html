@@ -22,6 +22,72 @@
     .safe-bottom { padding-bottom: max(0.65rem, env(safe-area-inset-bottom)); }
     .safe-top { padding-top: env(safe-area-inset-top); }
     .card-press:active { transform: scale(0.98); }
+  
+    /* Dark Mode Palette */
+    body.dark {
+      background: #0F0F12 !important;
+      color: #F4F3F0 !important;
+    }
+    body.dark header,
+    body.dark nav {
+      background: rgba(20, 20, 24, 0.92) !important;
+      border-color: #2A2A32 !important;
+    }
+    body.dark .bg-white {
+      background-color: #1A1A20 !important;
+      color: #F4F3F0 !important;
+    }
+    body.dark .bg-stone-50 {
+      background-color: #24242C !important;
+      color: #E7E5E0 !important;
+    }
+    body.dark .bg-stone-100 {
+      background-color: #2E2E37 !important;
+      color: #E7E5E0 !important;
+    }
+    body.dark .border-stone-200,
+    body.dark .border-stone-200\/80,
+    body.dark .border-stone-100,
+    body.dark .border-stone-300 {
+      border-color: #2E2E37 !important;
+    }
+    body.dark .text-stone-900 { color: #F7F6F3 !important; }
+    body.dark .text-stone-800 { color: #E7E5E0 !important; }
+    body.dark .text-stone-700 { color: #D4D2CC !important; }
+    body.dark .text-stone-600 { color: #B5B2AB !important; }
+    body.dark .text-stone-500 { color: #96938C !important; }
+    body.dark .text-stone-400 { color: #78756E !important; }
+    body.dark .bg-stone-900 {
+      background-color: #8B2F39 !important;
+      color: #FFFFFF !important;
+    }
+    body.dark .ring-\[\#FAF9F7\] {
+      --tw-ring-color: #141418 !important;
+    }
+    body.dark input,
+    body.dark select {
+      background-color: #24242C !important;
+      border-color: #343440 !important;
+      color: #F4F3F0 !important;
+    }
+    body.dark input::placeholder { color: #7E7B74 !important; }
+    body.dark .garment-frame {
+      background-color: #FFFFFF !important;
+    }
+    body.dark #m-close,
+    body.dark #info-close {
+      background-color: #2E2E37 !important;
+      color: #F4F3F0 !important;
+    }
+    body.dark #pending-banner {
+      background-color: rgba(139, 47, 57, 0.22) !important;
+      border-color: rgba(139, 47, 57, 0.45) !important;
+    }
+    body.dark #pending-banner strong,
+    body.dark #pending-banner div {
+      color: #F2B6BC !important;
+    }
+
   </style>
   <link rel="manifest" href="./manifest.json" />
   <link rel="apple-touch-icon" sizes="192x192" href="./icon-192.png" />
@@ -39,7 +105,14 @@
           <p id="header-sub" class="text-[10px] text-stone-500">49 items · ready to scan</p>
         </div>
       </div>
-      <button id="btn-info" class="w-8 h-8 rounded-full border border-stone-200 bg-white flex items-center justify-center text-stone-600 text-xs font-semibold" title="How to add to iPhone Home Screen">?</button>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btn-theme" class="w-8 h-8 rounded-full border border-stone-200 bg-white flex items-center justify-center text-stone-600" title="Toggle Dark Mode" aria-label="Toggle Dark Mode">
+          <svg id="theme-icon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+        <button id="btn-info" class="w-8 h-8 rounded-full border border-stone-200 bg-white flex items-center justify-center text-stone-600 text-xs font-semibold" title="How to add to iPhone Home Screen">?</button>
+      </div>
     </div>
   </header>
 
@@ -245,7 +318,7 @@
         <button id="m-close" class="w-8 h-8 rounded-full bg-stone-100 text-stone-700 font-bold text-lg leading-none">×</button>
       </div>
       <div class="p-4 space-y-4">
-        <div class="relative bg-stone-50 border border-stone-200 rounded-2xl aspect-[4/5] max-h-[340px] flex items-center justify-center p-3 overflow-hidden">
+        <div class="garment-frame relative bg-stone-50 border border-stone-200 rounded-2xl aspect-[4/5] max-h-[340px] flex items-center justify-center p-3 overflow-hidden">
           <img id="m-img" src="" alt="" class="max-w-full max-h-full object-contain" />
           <div id="m-view-switch" class="hidden absolute bottom-2.5 left-1/2 -translate-x-1/2 flex gap-1 bg-white/95 border border-stone-200 rounded-full p-1 shadow-sm">
             <button data-mview="front" class="px-3 py-1 rounded-full text-[11px] font-semibold">Front</button>
@@ -266,7 +339,7 @@
         <div class="flex flex-wrap gap-2 pt-1">
           <button id="m-fav" class="flex-1 py-2.5 rounded-xl border border-stone-300 text-xs font-semibold text-stone-800">Save Favorite</button>
           <button id="m-share" class="hidden flex-1 py-2.5 rounded-xl bg-[#5C1D24] text-white text-xs font-semibold">Share for Studio Edit</button>
-          <button id="m-delete" class="hidden px-3.5 py-2.5 rounded-xl border border-red-200 text-red-600 text-xs font-semibold">Delete</button>
+          <button id="m-delete" class="px-3.5 py-2.5 rounded-xl border border-red-200 text-red-600 text-xs font-semibold">Remove</button>
         </div>
       </div>
     </div>
@@ -285,6 +358,10 @@
         <li>Select <strong>Add to Home Screen</strong> to launch it like a full-screen app.</li>
         <li>Use the center <strong>Camera</strong> button anytime to scan new pieces—tap <strong>Share for Studio Edit</strong> to send a photo here so I can generate its white-background flat-lay.</li>
       </ol>
+      <div id="restore-wrap" class="hidden pt-2 border-t border-stone-200 flex items-center justify-between gap-2">
+        <span id="restore-label" class="text-[11px] text-stone-500"></span>
+        <button id="btn-restore-removed" class="px-3 py-1.5 rounded-xl bg-stone-900 text-white text-[11px] font-semibold">Restore All</button>
+      </div>
     </div>
   </div>
 
@@ -364,6 +441,8 @@
     const DB_NAME = "e_wardrobe_scanner_v1";
     const STORE_NAME = "user_items";
     const FAV_KEY = "e_wardrobe_favs_v2";
+    const HIDDEN_KEY = "e_wardrobe_hidden_v1";
+    const THEME_KEY = "e_wardrobe_theme_v1";
 
     let state = {
       tab: "closet",
@@ -372,6 +451,9 @@
       search: "",
       favs: [],
       userItems: [],
+      hiddenIds: [],
+      dark: false,
+      confirmRemoveId: null,
       flipped: {},
       activeId: null,
       modalView: "front",
@@ -381,6 +463,10 @@
     try {
       const savedFavs = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
       if (Array.isArray(savedFavs)) state.favs = savedFavs;
+      const savedHidden = JSON.parse(localStorage.getItem(HIDDEN_KEY) || "[]");
+      if (Array.isArray(savedHidden)) state.hiddenIds = savedHidden;
+      const savedTheme = localStorage.getItem(THEME_KEY);
+      state.dark = savedTheme ? savedTheme === "dark" : (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
     } catch (e) {}
 
     function saveFavs() {
@@ -453,8 +539,24 @@
       }
     }
 
+    function saveHidden() {
+      try { localStorage.setItem(HIDDEN_KEY, JSON.stringify(state.hiddenIds)); } catch (e) {}
+    }
+
+    function applyTheme() {
+      document.body.classList.toggle("dark", state.dark);
+      const icon = document.getElementById("theme-icon");
+      if (icon) {
+        icon.innerHTML = state.dark
+          ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>'
+          : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
+      }
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", state.dark ? "#0F0F12" : "#FAF9F7");
+    }
+
     function allItems() {
-      return [...state.userItems, ...BASE_ITEMS];
+      return [...state.userItems, ...BASE_ITEMS].filter(it => !state.hiddenIds.includes(it.id));
     }
 
     function findItem(id) {
@@ -543,7 +645,7 @@
         const src = showBack ? it.imgBack : it.img;
         return `
           <article data-open="${it.id}" class="card-press bg-white border border-stone-200 rounded-2xl overflow-hidden flex flex-col cursor-pointer transition">
-            <div class="relative aspect-[4/5] bg-white flex items-center justify-center p-2">
+            <div class="garment-frame relative aspect-[4/5] bg-white flex items-center justify-center p-2">
               <img src="${src}" alt="${it.name}" class="max-w-full max-h-full object-contain" loading="lazy" />
               <span class="absolute top-2 left-2 text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-stone-900/90 text-white">${it.id}</span>
               ${it.isUserScan ? `<span class="absolute bottom-2 left-2 text-[9px] font-bold px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 border border-amber-200">Scan</span>` : ""}
@@ -583,7 +685,11 @@
       vs.classList.toggle("hidden", !it.imgBack);
       updateModalFav();
       document.getElementById("m-share").classList.toggle("hidden", !it.isUserScan);
-      document.getElementById("m-delete").classList.toggle("hidden", !it.isUserScan);
+      state.confirmRemoveId = null;
+      const delBtn = document.getElementById("m-delete");
+      delBtn.classList.remove("hidden");
+      delBtn.textContent = "Remove";
+      delBtn.className = "px-3.5 py-2.5 rounded-xl border border-red-200 text-red-600 text-xs font-semibold";
       document.getElementById("item-modal").classList.remove("hidden");
     }
 
@@ -757,7 +863,23 @@
     });
     document.getElementById("m-delete").addEventListener("click", async () => {
       if (!state.activeId) return;
-      await deleteUserItem(state.activeId);
+      const btn = document.getElementById("m-delete");
+      if (state.confirmRemoveId !== state.activeId) {
+        state.confirmRemoveId = state.activeId;
+        btn.textContent = "Tap to Confirm";
+        btn.className = "px-3.5 py-2.5 rounded-xl bg-red-600 text-white text-xs font-semibold";
+        return;
+      }
+      const it = findItem(state.activeId);
+      if (it && it.isUserScan) {
+        await deleteUserItem(state.activeId);
+      } else {
+        if (!state.hiddenIds.includes(state.activeId)) state.hiddenIds.push(state.activeId);
+        saveHidden();
+      }
+      state.favs = state.favs.filter(x => x !== state.activeId);
+      saveFavs();
+      state.confirmRemoveId = null;
       document.getElementById("item-modal").classList.add("hidden");
       render();
     });
@@ -776,10 +898,32 @@
       a.click();
     });
 
-    document.getElementById("btn-info").addEventListener("click", () => document.getElementById("info-modal").classList.remove("hidden"));
+    
+    document.getElementById("btn-theme").addEventListener("click", () => {
+      state.dark = !state.dark;
+      try { localStorage.setItem(THEME_KEY, state.dark ? "dark" : "light"); } catch (e) {}
+      applyTheme();
+    });
+    document.getElementById("btn-restore-removed").addEventListener("click", () => {
+      state.hiddenIds = [];
+      saveHidden();
+      document.getElementById("restore-wrap").classList.add("hidden");
+      render();
+    });
+    document.getElementById("btn-info").addEventListener("click", () => {
+      const rw = document.getElementById("restore-wrap");
+      if (state.hiddenIds.length > 0) {
+        rw.classList.remove("hidden");
+        document.getElementById("restore-label").textContent = `${state.hiddenIds.length} removed piece${state.hiddenIds.length === 1 ? "" : "s"}`;
+      } else {
+        rw.classList.add("hidden");
+      }
+      document.getElementById("info-modal").classList.remove("hidden");
+    });
     document.getElementById("info-close").addEventListener("click", () => document.getElementById("info-modal").classList.add("hidden"));
     document.getElementById("info-modal").addEventListener("click", e => { if (e.target.id === "info-modal") e.target.classList.add("hidden"); });
 
+    applyTheme();
     loadUserItems();
   </script>
 
